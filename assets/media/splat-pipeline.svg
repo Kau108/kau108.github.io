@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="250" viewBox="0 0 1100 250" font-family="Helvetica Neue, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">SplatCompletion encoder-decoder pipeline</title>
+<desc id="d">Partial splat (2,048 Gaussians, 14 attributes each) to a pretrained Gaussian-MAE encoder (12 layers, 64 tokens of 384), a decoder (64 queries, 4 layers, 6 heads), prediction heads (64 coarse centres, 4,096 Gaussians), and the completed splat (merged with the observed Gaussians and filtered). The input pipeline and encoder are Kaushik's part.</desc>
+<defs>
+ <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6672"/></marker>
+ <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2D6A8A"/></marker>
+ <style>
+  .box{fill:#F6F7F8;stroke:#C9CFD4;stroke-width:2}
+  .mine{fill:#FFF3D1;stroke:#D99A00;stroke-width:2.5}
+  .blue{fill:#EEF4F8;stroke:#2D6A8A;stroke-width:2}
+  .ekf{fill:#18212B;stroke:#18212B}
+  .h{font-size:22px;font-weight:700;fill:#18212B}
+  .hw{font-size:22px;font-weight:700;fill:#FFFFFF}
+  .s{font-size:17px;fill:#3E4955}
+  .m{font-family:'DejaVu Serif',serif;font-style:italic;font-size:20px;fill:#18212B}
+  .mb{font-family:'DejaVu Serif',serif;font-style:italic;font-size:21px;fill:#2D6A8A}
+  .ln{stroke:#5B6672;stroke-width:2;fill:none;marker-end:url(#a)}
+  .lb{stroke:#2D6A8A;stroke-width:2;fill:none;marker-end:url(#b)}
+  .lab{font-size:16px;fill:#2D6A8A;font-weight:600}
+  .labd{font-size:16px;fill:#3E4955;font-weight:600}
+</style></defs>
+<rect width="1100" height="250" fill="#E8EBED"/>
+<rect class="mine" x="22" y="30" width="186" height="130" rx="10"/>
+<text class="h" x="115.0" y="72" text-anchor="middle" font-size="21">Partial splat</text>
+<text class="s" x="115.0" y="106" text-anchor="middle">2,048 Gaussians</text>
+<text class="s" x="115.0" y="131" text-anchor="middle">14 attributes each</text>
+<rect class="mine" x="242" y="30" width="186" height="130" rx="10"/>
+<text class="h" x="335.0" y="72" text-anchor="middle" font-size="21">Gaussian-MAE</text>
+<text class="s" x="335.0" y="106" text-anchor="middle">12-layer encoder</text>
+<text class="s" x="335.0" y="131" text-anchor="middle">64 tokens × 384</text>
+<path class="ln" d="M211,95.0 H238"/>
+<rect class="box" x="462" y="30" width="186" height="130" rx="10"/>
+<text class="h" x="555.0" y="72" text-anchor="middle" font-size="21">Decoder</text>
+<text class="s" x="555.0" y="106" text-anchor="middle">64 queries</text>
+<text class="s" x="555.0" y="131" text-anchor="middle">4 layers, 6 heads</text>
+<path class="ln" d="M431,95.0 H458"/>
+<rect class="box" x="682" y="30" width="186" height="130" rx="10"/>
+<text class="h" x="775.0" y="72" text-anchor="middle" font-size="21">Prediction heads</text>
+<text class="s" x="775.0" y="106" text-anchor="middle">64 coarse centres</text>
+<text class="s" x="775.0" y="131" text-anchor="middle">4,096 Gaussians</text>
+<path class="ln" d="M651,95.0 H678"/>
+<rect class="box" x="902" y="30" width="186" height="130" rx="10"/>
+<text class="h" x="995.0" y="72" text-anchor="middle" font-size="21">Completed splat</text>
+<text class="s" x="995.0" y="106" text-anchor="middle">merge with observed</text>
+<text class="s" x="995.0" y="131" text-anchor="middle">Gaussians, filter</text>
+<path class="ln" d="M871,95.0 H898"/>
+<path d="M115.0,160 V178 H995.0 V164" class="ln" stroke-dasharray="6 5"/>
+<text class="labd" x="572.0" y="202" text-anchor="middle">observed Gaussians kept in the output</text>
+<rect class="mine" x="22" y="214" width="22" height="16" rx="3"/>
+<text class="s" x="54" y="228">my part: input pipeline and encoder</text>
+</svg>
