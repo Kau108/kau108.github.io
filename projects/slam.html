@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybrid visual SLAM: ORB-SLAM3 with Gaussian-splat mapping | Kaushik Chavali</title>
+<meta name="claude:search" content="A robotics portfolio site with project pages on multi-arm manipulation, motion planning, legged-robot state estimation and 3D vision. Visitors browse projects with looping videos, diagrams and results. Plain grey-and-amber engineering style, like a personal portfolio or online CV.">
+<meta name="description" content="ORB-SLAM3 tracking with SplaTAM Gaussian-splat mapping on a self-collected corridor sequence, where splat-based tracking alone fails: trajectory error from 307 cm to 32 cm.">
+
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Kaushik Chavali</a>
+    <nav class="site-nav" aria-label="Main"><a href="../index.html#projects" aria-current="page">Projects</a><a href="../resume.html">Resume</a><a href="../about.html">About</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <section class="project-head">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>Hybrid visual SLAM: ORB-SLAM3 with Gaussian-splat mapping</h1>
+    <p class="summary">ORB-SLAM3 tracking with SplaTAM Gaussian-splat mapping on a self-collected corridor sequence, where splat-based tracking alone fails: trajectory error from 307 cm to 32 cm.</p>
+    <dl class="facts"><dt>Role</dt><dd>ORB-SLAM3 front end and data pipeline (team of five)</dd><dt>Course</dt><dd>Localization and Mapping (16-833), Robotics Institute, Carnegie Mellon University</dd><dt>When</dt><dd>Jan 2026 – May 2026</dd><dt>Tools</dt><dd>ORB-SLAM3, SplaTAM, ZED 2i, ROS 2, Docker</dd></dl>
+    
+  </section>
+  <div class="project-hero">
+    <figure class="media natural"><div class="frame"><img src="../assets/media/slam-corridor.jpg" alt="Corridor Gaussian-splat map with the camera path" loading="lazy"></div><figcaption>The corridor map built from ORB-SLAM3 poses, with the camera path in blue.</figcaption></figure>
+  </div>
+  <div class="project-body">
+    <section class="feature"><div class="feature-text"><h2>Approach</h2><p class="lead">SplaTAM's photometric tracking fails in long, low-texture corridors, so tracking and mapping were split.</p><ul class="points"><li><b>Feature-based tracking.</b> RGB-D ORB-SLAM3 on a self-collected 48 m ZED 2i corridor loop, with a Dockerised pipeline from ROS 2 bags to TUM RGB-D format</li><li><b>Splat mapping on fixed poses.</b> ORB-SLAM3 poses supplied to SplaTAM as fixed, so the splat optimisation only builds the map</li><li><b>Results.</b> Trajectory error cut from 306.75 cm to <strong>32 cm</strong> against the ZED's visual-inertial odometry; PSNR from 18.93 to 25.13 dB</li></ul><p>Links: <a href="https://github.com/Kau108/ORB3_custom">code</a>.</p></div><div class="feature-wide"><figure class="media natural"><div class="frame"><img src="../assets/media/slam-trajectories.jpg" alt="Top-down trajectories: native SplaTAM vs. ORB-SLAM3" loading="lazy"></div><figcaption>Native SplaTAM tracking (orange, left) drifts; ORB-SLAM3 (right) closes the loop.</figcaption></figure></div></section><div class="gallery" style="--cols:2"><figure class="media "><div class="frame"><img src="../assets/media/slam-pipeline.jpg" alt="Pipeline: ORB-SLAM3 poses into Gaussian-splat mapping" loading="lazy"></div><figcaption>Pipeline.</figcaption></figure><figure class="media "><div class="frame"><img src="../assets/media/slam-map.jpg" alt="Top-down view of the corridor map" loading="lazy"></div><figcaption>Top-down view of the corridor map.</figcaption></figure></div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <a href="mailto:kaushikvkchavali@gmail.com">kaushikvkchavali@gmail.com</a>
+    <a href="https://linkedin.com/in/kaushik-chavali">LinkedIn</a>
+    <a href="https://github.com/Kau108">GitHub</a>
+    <a href="../assets/Kaushik_Chavali_Resume.pdf">Resume (PDF)</a>
+  </div>
+</footer>
+<script src="../assets/js/media.js" defer></script>
+</body>
+</html>

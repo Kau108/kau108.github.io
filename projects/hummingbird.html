@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bio-inspired flapping-wing robot | Kaushik Chavali</title>
+<meta name="claude:search" content="A robotics portfolio site with project pages on multi-arm manipulation, motion planning, legged-robot state estimation and 3D vision. Visitors browse projects with looping videos, diagrams and results. Plain grey-and-amber engineering style, like a personal portfolio or online CV.">
+<meta name="description" content="A hummingbird-inspired robot whose wings trace a figure-8 path, built from a six-bar linkage with closed-loop motor control.">
+
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Kaushik Chavali</a>
+    <nav class="site-nav" aria-label="Main"><a href="../index.html#projects" aria-current="page">Projects</a><a href="../resume.html">Resume</a><a href="../about.html">About</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <section class="project-head">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>Bio-inspired flapping-wing robot</h1>
+    <p class="summary">A hummingbird-inspired robot whose wings trace a figure-8 path, built from a six-bar linkage with closed-loop motor control.</p>
+    <dl class="facts"><dt>Role</dt><dd>Undergraduate thesis</dd><dt>Where</dt><dd>LAMA Lab, IIT Bombay (Prof. Srikant Sukumar)</dd><dt>When</dt><dd>Aug 2024 – May 2025</dd><dt>Tools</dt><dd>SolidWorks, MSC ADAMS, Raspberry Pi Pico, encoders, IMU, 3D printing</dd></dl>
+    
+  </section>
+  <div class="project-hero">
+    <figure class="media "><div class="frame"><video data-autoplay src="../assets/media/hummingbird-demo.mp4" poster="../assets/media/hummingbird-demo.jpg" muted loop playsinline preload="none" aria-label="The robot flapping on its test stand"></video></div><figcaption>The wing mechanism running on the test stand.</figcaption></figure>
+  </div>
+  <div class="project-body">
+    <section class="feature"><div class="feature-text"><h2>What I did</h2><ul class="points"><li><b>Six-bar wing mechanism.</b> A linkage and transmission that drive each wing through a figure-8 path, with independent control of flapping and feathering</li><li><b>Dynamics simulation.</b> MSC ADAMS runs to size the motors and choose link dimensions for efficient thrust</li><li><b>Closed-loop motor control.</b> Quadrature encoders and an IMU on a Raspberry Pi Pico for motor velocity control</li><li><b>Testing.</b> Structural failures found in tests fixed by changing material orientation and geometry</li></ul></div></section><div class="gallery" style="--cols:2"><figure class="media "><div class="frame"><img src="../assets/media/hummingbird-cad.jpg" alt="Wing mechanism CAD" loading="lazy"></div><figcaption>The six-bar wing mechanism.</figcaption></figure><figure class="media "><div class="frame"><img src="../assets/media/hummingbird-electronics.jpg" alt="Electronics layout" loading="lazy"></div><figcaption>Raspberry Pi Pico, motor driver, encoder and IMU.</figcaption></figure><figure class="media "><div class="frame"><img src="../assets/media/hummingbird-torque.jpg" alt="Simulated shaft torque" loading="lazy"></div><figcaption>Simulated shaft torque and wing force at 180 RPM, used to size the motor.</figcaption></figure><figure class="media "><div class="frame"><video data-autoplay src="../assets/media/hummingbird-flapping.mp4" poster="../assets/media/hummingbird-flapping.jpg" muted loop playsinline preload="none" aria-label="The mechanism flapping"></video></div><figcaption>Flapping test.</figcaption></figure></div>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <a href="mailto:kaushikvkchavali@gmail.com">kaushikvkchavali@gmail.com</a>
+    <a href="https://linkedin.com/in/kaushik-chavali">LinkedIn</a>
+    <a href="https://github.com/Kau108">GitHub</a>
+    <a href="../assets/Kaushik_Chavali_Resume.pdf">Resume (PDF)</a>
+  </div>
+</footer>
+<script src="../assets/js/media.js" defer></script>
+</body>
+</html>

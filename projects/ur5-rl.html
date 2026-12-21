@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UR5 pick-and-place with reinforcement learning | Kaushik Chavali</title>
+<meta name="claude:search" content="A robotics portfolio site with project pages on multi-arm manipulation, motion planning, legged-robot state estimation and 3D vision. Visitors browse projects with looping videos, diagrams and results. Plain grey-and-amber engineering style, like a personal portfolio or online CV.">
+<meta name="description" content="A simulated UR5 learning to pick objects with SAC, PPO and model-based RL, and which action space makes learning work (team project).">
+
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Kaushik Chavali</a>
+    <nav class="site-nav" aria-label="Main"><a href="../index.html#projects" aria-current="page">Projects</a><a href="../resume.html">Resume</a><a href="../about.html">About</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <section class="project-head">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>UR5 pick-and-place with reinforcement learning</h1>
+    <p class="summary">A simulated UR5 learning to pick objects with SAC, PPO and model-based RL, and which action space makes learning work (team project).</p>
+    <dl class="facts"><dt>Course</dt><dd>Introduction to Robot Learning, Carnegie Mellon University</dd><dt>When</dt><dd>Jan 2026 – May 2026</dd><dt>Tools</dt><dd>PyBullet, Gymnasium, Stable-Baselines3, PyTorch</dd></dl>
+    
+  </section>
+  <div class="project-hero">
+    <figure class="media natural"><div class="frame"><video data-autoplay src="../assets/media/ur5-sac.mp4" poster="../assets/media/ur5-sac.jpg" muted loop playsinline preload="none" aria-label="UR5 picking a cube with SAC"></video></div><figcaption>SAC policy picking a cube in PyBullet.</figcaption></figure>
+  </div>
+  <div class="project-body">
+    <section class="feature"><div class="feature-text"><h2>Approach</h2><p class="lead">A Gymnasium/PyBullet environment with a UR5 and a Robotiq 2F-85 gripper picking randomised cubes.</p><ul class="points"><li><b>Algorithms.</b> SAC, PPO and model-based RL (a learned dynamics model with random-shooting MPC) in Stable-Baselines3</li><li><b>Finding.</b> SAC with an inverse-kinematics (Cartesian) action space learned the grasp; PPO and model-based RL stayed near 0% success</li><li><b>My part.</b> Direct joint-space control (7-D joint and gripper deltas) in place of the IK abstraction, and the shaped reward (top-down orientation alignment, action penalty, gripper bonus near the cube, collision termination); end-to-end grasps emerged but were unstable</li></ul></div></section>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <a href="mailto:kaushikvkchavali@gmail.com">kaushikvkchavali@gmail.com</a>
+    <a href="https://linkedin.com/in/kaushik-chavali">LinkedIn</a>
+    <a href="https://github.com/Kau108">GitHub</a>
+    <a href="../assets/Kaushik_Chavali_Resume.pdf">Resume (PDF)</a>
+  </div>
+</footer>
+<script src="../assets/js/media.js" defer></script>
+</body>
+</html>

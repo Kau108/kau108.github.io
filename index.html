@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaushik Chavali | Robotics</title>
+<meta name="claude:search" content="A robotics portfolio site with project pages on multi-arm manipulation, motion planning, legged-robot state estimation and 3D vision. Visitors browse projects with looping videos, diagrams and results. Plain grey-and-amber engineering style, like a personal portfolio or online CV.">
+<meta name="description" content="Kaushik Chavali: robotics portfolio. Manipulation, motion planning and state estimation on real hardware.">
+
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Kaushik Chavali</a>
+    <nav class="site-nav" aria-label="Main"><a href="index.html#projects" aria-current="page">Projects</a><a href="resume.html">Resume</a><a href="about.html">About</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <section class="hero">
+    <h1>Kaushik Chavali</h1>
+    <p class="lede">I build robots that handle contact, plan around each other and estimate the world from noisy sensors, and I test them on real hardware.</p>
+    <p class="focus">Contact-rich manipulation · Multi-arm motion planning · State estimation · 3D perception</p>
+    <p class="status">MS in Robotics at Carnegie Mellon, graduating May 2027. Looking for full-time robotics roles from summer 2027.</p>
+    <p class="links"><a href="assets/Kaushik_Chavali_Resume.pdf">Resume (PDF)</a><a href="mailto:kaushikvkchavali@gmail.com">Email</a><a href="https://linkedin.com/in/kaushik-chavali">LinkedIn</a><a href="https://github.com/Kau108">GitHub</a></p>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Projects</h2>
+    <div class="featured">
+      <figure class="media "><div class="frame"><video data-autoplay src="assets/media/three-arm-highlights.mp4" poster="assets/media/three-arm-highlights.jpg" muted loop playsinline preload="none" aria-label="Highlights of a full three-arm disassembly run"></video></div></figure>
+      <div>
+        <h2><a href="projects/server-disassembly.html">Three-arm robotic server disassembly</a></h2>
+        <p>An Apple-sponsored cell where three arms share one workspace to take rack servers apart. A full teardown of a test server takes under 10 minutes on hardware. I lead the team of 8 and built the multi-arm motion planning, compliant control, screw removal, power-supply extraction and task coordination.</p>
+        <p class="when">Jul 2026 – present</p>
+        <p><a href="projects/server-disassembly.html">Read about the project</a></p>
+      </div>
+    </div>
+    <ul class="project-list">
+<li><div class="project-row">
+  <a href="projects/staircase.html" tabindex="-1" aria-hidden="true"><figure class="media thumb "><div class="frame"><video data-autoplay src="assets/media/staircase-sim-estimate.mp4" poster="assets/media/staircase-sim-estimate.jpg" muted loop playsinline preload="none" aria-label="Spot in Isaac Sim beside the live per-step staircase estimate"></video></div></figure></a>
+  <div>
+    <h3><a href="projects/staircase.html">Probabilistic staircase estimation for legged robots</a></h3>
+    <p>Turning noisy LiDAR data on a Spot into a compact, uncertainty-aware model of each stair step, so the estimate follows curved and uneven staircases, plus detecting holes and clutter on the treads.</p>
+    <p class="when">Nov 2025 – May 2026</p>
+  </div>
+</div></li>
+<li><div class="project-row">
+  <a href="projects/plancast.html" tabindex="-1" aria-hidden="true"><figure class="media thumb "><div class="frame"><video data-autoplay src="assets/media/plancast-cross2.mp4" poster="assets/media/plancast-cross2.jpg" muted loop playsinline preload="none" aria-label="PlanCast, the same network shown no motion, VAMP and cuRobo MPC on one problem"></video></div></figure></a>
+  <div>
+    <h3><a href="projects/plancast.html">PlanCast: a motion planner that predicts where obstacles will be</a></h3>
+    <p>A flow-matching motion planner for robot arms with a small learned world model that forecasts how the scene will move: 89% success against fast crossing obstacles in simulation, where VAMP replanning reaches 56% and the same network shown no motion 60%. Workshop paper at CoRL 2026.</p>
+    <p class="when">Aug 2026 – Nov 2026</p>
+  </div>
+</div></li>
+<li><div class="project-row">
+  <a href="projects/xray.html" tabindex="-1" aria-hidden="true"><figure class="media thumb "><div class="frame"><video data-autoplay src="assets/media/xray-drop-registration.mp4" poster="assets/media/xray-drop-registration.jpg" muted loop playsinline preload="none" aria-label="Registered inner part in a synthetic drop test"></video></div></figure></a>
+  <div>
+    <h3><a href="projects/xray.html">Single-view X-ray registration of internal device motion</a></h3>
+    <p>Recovering how the parts inside a device move during a drop test from a single X-ray view, by deformable 2D/3D registration of a CT model through a differentiable X-ray renderer. Apple-sponsored.</p>
+    <p class="when">May 2026 – Jul 2026</p>
+  </div>
+</div></li>
+<li><div class="project-row">
+  <a href="projects/splatcompletion.html" tabindex="-1" aria-hidden="true"><figure class="media thumb "><div class="frame"><img src="assets/media/splat-thumb.jpg" alt="Partial input, completion and ground truth for a mug and a can" loading="lazy"></div></figure></a>
+  <div>
+    <h3><a href="projects/splatcompletion.html">SplatCompletion: completing occluded objects in Gaussian-splat space</a></h3>
+    <p>A transformer encoder–decoder that completes partially seen objects directly as 3D Gaussian splats, tested on whether completion gives better grasp proposals. Course project, team of four.</p>
+    <p class="when">Aug 2026 – Nov 2026</p>
+  </div>
+</div></li>
+<li><div class="project-row">
+  <a href="projects/auv.html" tabindex="-1" aria-hidden="true"><figure class="media thumb "><div class="frame"><img src="assets/media/auv-vehicle.jpg" alt="The vehicle on the pool deck" loading="lazy"></div></figure></a>
+  <div>
+    <h3><a href="projects/auv.html">AUV-IITB: autonomous underwater vehicles for RoboSub</a></h3>
+    <p>Four years building autonomous underwater vehicles, ending as team lead and mechatronics head of a 50-member team. 4th at RoboSub 2024 and 6th of 55+ teams at RoboSub 2025.</p>
+    <p class="when">Feb 2022 – Aug 2025</p>
+  </div>
+</div></li>
+<li><div class="project-row">
+  <a href="projects/hummingbird.html" tabindex="-1" aria-hidden="true"><figure class="media thumb "><div class="frame"><video data-autoplay src="assets/media/hummingbird-demo.mp4" poster="assets/media/hummingbird-demo.jpg" muted loop playsinline preload="none" aria-label="Flapping-wing robot on its test stand"></video></div></figure></a>
+  <div>
+    <h3><a href="projects/hummingbird.html">Bio-inspired flapping-wing robot</a></h3>
+    <p>A hummingbird-inspired robot whose wings trace a figure-8 path, built from a six-bar linkage with closed-loop motor control.</p>
+    <p class="when">Aug 2024 – May 2025</p>
+  </div>
+</div></li></ul>
+  </section>
+
+  <section aria-labelledby="past-title">
+    <h2 id="past-title">Past projects</h2>
+    <ul class="past-list">
+<li><a class="past-card" href="projects/slam.html">
+  <figure class="media thumb "><div class="frame"><img src="assets/media/slam-corridor.jpg" alt="Corridor Gaussian-splat map with the camera path" loading="lazy"></div></figure>
+  <span class="past-text"><strong>Hybrid visual SLAM: ORB-SLAM3 with Gaussian-splat mapping</strong><span>ORB-SLAM3 tracking with SplaTAM Gaussian-splat mapping on a self-collected corridor sequence, where splat-based tracking alone fails: trajectory error from 307 cm to 32 cm.</span><span class="when">Jan 2026 – May 2026</span></span>
+</a></li>
+<li><a class="past-card" href="projects/ur5-rl.html">
+  <figure class="media thumb contain"><div class="frame"><video data-autoplay src="assets/media/ur5-sac.mp4" poster="assets/media/ur5-sac.jpg" muted loop playsinline preload="none" aria-label="UR5 picking a cube in PyBullet"></video></div></figure>
+  <span class="past-text"><strong>UR5 pick-and-place with reinforcement learning</strong><span>A simulated UR5 learning to pick objects with SAC, PPO and model-based RL, and which action space makes learning work (team project).</span><span class="when">Jan 2026 – May 2026</span></span>
+</a></li></ul>
+    <ul class="earlier"><li><strong>Adaptive controller for aircraft landing</strong>. A model reference adaptive controller with Lyapunov-based adaptive laws. <span class="when">IIT Bombay, 2025</span></li><li><strong>Transient heat transfer in fire-wall interactions</strong>. A view-factor formulation that raised boundary-condition accuracy to 95%. <span class="when">University of Waterloo, 2024</span></li></ul>
+  </section>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <a href="mailto:kaushikvkchavali@gmail.com">kaushikvkchavali@gmail.com</a>
+    <a href="https://linkedin.com/in/kaushik-chavali">LinkedIn</a>
+    <a href="https://github.com/Kau108">GitHub</a>
+    <a href="assets/Kaushik_Chavali_Resume.pdf">Resume (PDF)</a>
+  </div>
+</footer>
+<script src="assets/js/media.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlanCast: a motion planner that predicts where obstacles will be | Kaushik Chavali</title>
+<meta name="claude:search" content="A robotics portfolio site with project pages on multi-arm manipulation, motion planning, legged-robot state estimation and 3D vision. Visitors browse projects with looping videos, diagrams and results. Plain grey-and-amber engineering style, like a personal portfolio or online CV.">
+<meta name="description" content="A flow-matching motion planner for robot arms with a small learned world model that forecasts how the scene will move: 89% success against fast crossing obstacles in simulation, where VAMP replanning reaches 56% and the same network shown no motion 60%. Workshop paper at CoRL 2026.">
+
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Kaushik Chavali</a>
+    <nav class="site-nav" aria-label="Main"><a href="../index.html#projects" aria-current="page">Projects</a><a href="../resume.html">Resume</a><a href="../about.html">About</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <section class="project-head">
+    <a class="back" href="../index.html#projects">All projects</a>
+    <h1>PlanCast: a motion planner that predicts where obstacles will be</h1>
+    <p class="summary">A flow-matching motion planner for robot arms with a small learned world model that forecasts how the scene will move: 89% success against fast crossing obstacles in simulation, where VAMP replanning reaches 56% and the same network shown no motion 60%. Workshop paper at CoRL 2026.</p>
+    <dl class="facts"><dt>Authors</dt><dd>Aman Tambi, Kaushik Chavali, Dhruv Dange</dd><dt>Venue</dt><dd>CoRL 2026 workshop “Do Robots Need World Models?” (accepted)</dd><dt>Course</dt><dd>Planning and Decision-Making in Robotics, Robotics Institute, Carnegie Mellon University</dd><dt>When</dt><dd>Aug 2026 – Nov 2026</dd><dt>Tools</dt><dd>PyTorch, flow matching, point-cloud transformers, MπNets benchmark, VAMP and cuRobo baselines</dd></dl>
+    <ul class="keystats" aria-label="Key results"><li><b>89% vs. 56%</b><span>success vs. VAMP, obstacle crossing at twice hand speed (simulation)</span></li><li><b>60%</b><span>the same network shown no motion</span></li><li><b>Under 60 ms</b><span>per replan, 8 candidate trajectories</span></li></ul>
+  </section>
+  <div class="project-hero">
+    <figure class="media natural"><div class="frame"><video data-autoplay src="../assets/media/plancast-cross2.mp4" poster="../assets/media/plancast-cross2.jpg" muted loop playsinline preload="none" aria-label="PlanCast, the same network shown no motion, VAMP and cuRobo MPC on one held-out problem"></video></div><figcaption>One held-out problem: a cube crossing the route at twice hand speed. Top left: PlanCast with its forecast (light violet). Top right: the same network shown no motion. Bottom: VAMP and cuRobo MPC. A panel freezes with a red × where it collides.</figcaption></figure>
+  </div>
+  <div class="project-body">
+    <section class="feature"><div class="feature-text"><h2>The problem</h2><p class="lead">Most arm motion planners plan against a frozen snapshot of the scene. Around people and other machines the scene keeps moving, and by the time the arm gets there the obstacle has moved.</p></div></section><section class="feature"><div class="feature-text"><h2>Planner: conditional flow matching</h2><p class="lead">A transformer generates short joint trajectories directly from point clouds.</p><ul class="points"><li><b>Action chunking.</b> The network predicts the next 16 joint steps of a 7-DoF arm as one chunk; the arm executes 2 and replans</li><li><b>Conditional flow matching.</b> Trained as a rectified flow, it learns a velocity field that carries noise to an expert trajectory; 8 Euler steps turn noise into a plan at run time</li><li><b>Point-cloud tokens.</b> 256 local point-group tokens around the arm, a global PointNet++ feature, the joint state and the goal pose condition the step tokens through cross-attention</li><li><b>Clearance-aware step tokens.</b> Each step token carries the clearance between the arm pose it implies and the nearest obstacle points, so the network sees where its own draft would collide</li></ul></div><div class="feature-wide"><figure class="media natural"><div class="frame"><img src="../assets/media/plancast-system.jpg" alt="PlanCast system diagram" loading="lazy"></div><figcaption>How the forecast enters the planner. From the project page.</figcaption></figure></div></section><section class="feature"><div class="feature-text"><h2>World model: forecasting the scene</h2><p class="lead">A small learned forecaster predicts where every patch of the scene will be.</p><ul class="points"><li><b>Inputs and outputs.</b> From the last four point-cloud frames, per-patch velocity and displacement 2, 4, 8 and 16 steps ahead, with an uncertainty, trained with a Gaussian negative log-likelihood; it starts as a constant-velocity roll-forward and learns corrections</li><li><b>Forecast-aware sampling.</b> Between flow steps, each draft's clearance is measured against the predicted future scene instead of the current one</li><li><b>Forecast-aware selection.</b> Of 8 sampled candidates, a selector moves the observed points along the forecast and keeps the one with the fewest predicted collisions</li><li><b>Gated conditioning.</b> The forecaster's feature enters the scene tokens through a gate initialised at zero</li></ul></div><div class="feature-wide"><figure class="media natural"><div class="frame"><img src="../assets/media/plancast-teaser.jpg" alt="Planned against where obstacles will be vs. where they are" loading="lazy"></div><figcaption>Top: planned against where the obstacles will be. Bottom: the same network shown no motion (red ×: collision). From the paper.</figcaption></figure></div></section><section class="feature"><div class="feature-text"><h2>Results</h2><p class="lead">600 held-out MπNets problems across 24 moving-obstacle situations, 3 rollout seeds, in simulation.</p><ul class="points"><li><b>Crossing at twice hand speed.</b> <strong>89%</strong> success, vs. 60% for the same network shown no motion and 56% for VAMP replanning on the same point clouds</li><li><b>At hand speed.</b> 96% vs. 62% for VAMP; with no moving obstacle, 98.1% vs. 91.3% (VAMP) and 75.3% (cuRobo MPC)</li><li><b>Head-on at twice hand speed.</b> 91.6% vs. 32.7% for VAMP</li><li><b>Speed.</b> Under 60 ms per replan for 8 candidates (57 ms median on an RTX A6000)</li><li><b>Where the gain comes from.</b> With the world model shown no motion everywhere, pooled success at twice hand speed falls from 83.8% to 60.6%; removing it from the selector alone drops it to 70.7%</li></ul></div></section><div class="gallery" style="--cols:2"><figure class="media "><div class="frame"><video data-autoplay src="../assets/media/plancast-headon2.mp4" poster="../assets/media/plancast-headon2.jpg" muted loop playsinline preload="none" aria-label="Head-on obstacle at twice hand speed"></video></div><figcaption>Head-on at twice hand speed.</figcaption></figure><figure class="media "><div class="frame"><video data-autoplay src="../assets/media/plancast-multi3.mp4" poster="../assets/media/plancast-multi3.jpg" muted loop playsinline preload="none" aria-label="Three cubes at twice hand speed"></video></div><figcaption>Three cubes at twice hand speed.</figcaption></figure><figure class="media "><div class="frame"><video data-autoplay src="../assets/media/plancast-curvy2.mp4" poster="../assets/media/plancast-curvy2.jpg" muted loop playsinline preload="none" aria-label="Curved track at twice hand speed"></video></div><figcaption>Curved track at twice hand speed.</figcaption></figure><figure class="media "><div class="frame"><video data-autoplay src="../assets/media/plancast-lt2.mp4" poster="../assets/media/plancast-lt2.jpg" muted loop playsinline preload="none" aria-label="Untrained L/T shape at twice hand speed"></video></div><figcaption>An obstacle shape never seen in training.</figcaption></figure></div><section class="feature"><div class="feature-text"><h2>Limits</h2><p class="lead">Everything is simulated: point clouds without occlusion or noise, and obstacles that ignore the arm. With five cubes, success drops to 52%. Links: <a href="https://plancast.netlify.app/">project page</a>; videos from the project page; code after the review.</p></div></section>
+  </div>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <a href="mailto:kaushikvkchavali@gmail.com">kaushikvkchavali@gmail.com</a>
+    <a href="https://linkedin.com/in/kaushik-chavali">LinkedIn</a>
+    <a href="https://github.com/Kau108">GitHub</a>
+    <a href="../assets/Kaushik_Chavali_Resume.pdf">Resume (PDF)</a>
+  </div>
+</footer>
+<script src="../assets/js/media.js" defer></script>
+</body>
+</html>
