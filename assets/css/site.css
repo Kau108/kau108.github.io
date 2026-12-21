@@ -112,7 +112,13 @@ main { padding-bottom: 5rem; }
 .site-foot .wrap { padding-top: 1.5rem; padding-bottom: 2rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
 
 /* ---------- Home ---------- */
-.hero { padding: 4.5rem 0 2.5rem; }
+.hero { padding: 3rem 0 2rem; }
+.hero-grid { display: grid; gap: 1.75rem; align-items: center; }
+@media (min-width: 980px) { .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2.5rem; padding-top: 2.5rem; } .hero-grid h1 { font-size: clamp(2.6rem, 4.6vw, 4.2rem); } }
+.hero-media { margin: 0; }
+.hero-media .frame { box-shadow: 0 10px 30px rgba(24,33,43,.18); }
+.hero-media figcaption { margin-top: .6rem; color: var(--graphite); font-size: .9375rem; }
+.hero-media figcaption a { margin-left: .35rem; }
 .hero h1 { font-size: clamp(2.6rem, 8vw, 5.6rem); font-stretch: 125%; letter-spacing: -0.02em; }
 .hero .lede { font-size: 1.25rem; max-width: 46ch; margin-top: 1.25rem; color: var(--ink); }
 .hero .status { color: var(--graphite); margin-top: .5rem; }
