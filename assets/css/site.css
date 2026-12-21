@@ -286,3 +286,13 @@ main { padding-bottom: 5rem; }
 .past-text .when { color: var(--graphite); font-size: .875rem; }
 
 html, body { overflow-x: hidden; }
+
+/* About page: education, teaching, publications */
+.cv-item { margin: .9rem 0 1.1rem; }
+.cv-item p { margin: 0; }
+.cv-head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.cv-head .when { color: var(--graphite); white-space: nowrap; font-size: .9375rem; }
+.cv-head a { color: var(--ink); text-decoration-color: var(--amber); }
+.cv-sub { color: var(--graphite); font-size: .9375rem; }
+.cv-item.has-logo { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: .9rem; align-items: start; }
+.cv-logo { width: 48px; height: 48px; object-fit: contain; margin-top: .15rem; }
