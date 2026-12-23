@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About | Kaushik Chavali</title>
-<meta name="claude:search" content="A robotics portfolio site with project pages on multi-arm manipulation, motion planning, legged-robot state estimation and 3D vision. Visitors browse projects with looping videos, diagrams and results. Plain grey-and-amber engineering style, like a personal portfolio or online CV.">
+<meta name="claude:search" content="A robotics portfolio site with project pages on multi-arm manipulation, motion planning, legged-robot state estimation and 3D vision. Visitors browse projects with looping videos, diagrams and results. Full-width robot footage on black, with a line of clickable steps under the main video and a light/dark switch; like a personal portfolio or online CV.">
 <meta name="description" content="Kaushik Chavali: robotics portfolio. Manipulation, motion planning and state estimation on real hardware.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="About | Kaushik Chavali">
@@ -14,6 +14,7 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -21,13 +22,13 @@
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="index.html">Kaushik Chavali</a>
-    <nav class="site-nav" aria-label="Main"><a href="index.html#projects">Projects</a><a href="resume.html">Resume</a><a href="about.html" aria-current="page">About</a></nav>
+    <nav class="site-nav" aria-label="Main"><a href="index.html">Projects</a><a href="resume.html">Resume</a><a href="about.html" aria-current="page">About</a><button type="button" class="theme" id="theme" aria-label="Switch to light mode" title="Switch to light mode"><svg class="sun" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M4.9 19.1l2.2-2.2M16.9 7.1l2.2-2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z" fill="currentColor"/></svg></button></nav>
   </div>
 </header>
 <main id="main">
 
 <div class="wrap">
-  <section class="project-head"><h1>About</h1></section>
+  <section class="project-head plain"><h1>About</h1></section>
   <div class="about-grid">
     <div class="prose">
       <p>I'm a Master's student in Robotics at Carnegie Mellon, graduating in May 2027. I like getting robots to work on real hardware, where contact forces, sensor noise and integration problems show up in ways a simulator rarely captures.</p>
@@ -83,7 +84,7 @@
       <h2>Contact</h2>
       <p><a href="mailto:kaushikvkchavali@gmail.com">kaushikvkchavali@gmail.com</a><br><a href="https://www.linkedin.com/in/kaushik-chavali-a66885233">LinkedIn</a></p>
     </div>
-    <div class="portrait"><figure class="media "><div class="frame"><img src="assets/media/portrait.jpg" alt="Portrait of Kaushik Chavali" loading="lazy"></div></figure></div>
+    <div class="portrait"><figure class="media "><div class="frame"><img src="assets/media/portrait.jpg" alt="Portrait of Kaushik Chavali" loading="lazy" width="640" height="800"></div></figure></div>
   </div>
 </div>
 </main>

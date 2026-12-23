@@ -2,19 +2,19 @@
   <title id="t">Server-disassembly cell architecture</title>
   <desc id="d">Perception and the task planner (team) send targets to the task coordinator, which dispatches them to skills, the cuRobo motion server and the conveyor; motions run on three arm drivers that host admittance control, the spiral search and safety interlocks. The coordinator, motion server and arm drivers are Kaushik's; the skills are partly his.</desc>
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6672"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555555"/></marker>
     <style>
-      .box{fill:#F6F7F8;stroke:#C9CFD4;stroke-width:2}
-      .mine{fill:#FFF3D1;stroke:#D99A00;stroke-width:2.5}
-      .part{fill:#FFF9EA;stroke:#D99A00;stroke-width:2.5;stroke-dasharray:8 5}
-      .h{font-size:23px;font-weight:700;fill:#18212B}
-      .s{font-size:16.5px;fill:#3E4955}
-      .ln{stroke:#5B6672;stroke-width:2;fill:none;marker-end:url(#a)}
-      .lab{font-size:15px;fill:#2D6A8A;font-weight:600}
+      .box{fill:#F3F3F1;stroke:#BBBBB6;stroke-width:2}
+      .mine{fill:#FFE1D8;stroke:#F0431E;stroke-width:2.5}
+      .part{fill:#FFF6F3;stroke:#F0431E;stroke-width:2.5;stroke-dasharray:8 5}
+      .h{font-size:23px;font-weight:700;fill:#111111}
+      .s{font-size:16.5px;fill:#333333}
+      .ln{stroke:#555555;stroke-width:2;fill:none;marker-end:url(#a)}
+      .lab{font-size:15px;fill:#444444;font-weight:600}
       .tier{font-size:13px;fill:#7A8590;font-weight:700;letter-spacing:.12em}
     </style>
   </defs>
-  <rect width="900" height="700" fill="#E8EBED"/>
+  <rect width="900" height="700" fill="#FFFFFF"/>
 
   <!-- Row 1: team -->
   <text class="tier" x="30" y="24">DECIDE WHAT TO REMOVE (TEAM)</text>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700" font-family="Helvetica Neue, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Server-disassembly cell architecture</title>
+  <desc id="d">Perception and the task planner (team) send targets to the task coordinator, which dispatches them to skills, the cuRobo motion server and the conveyor; motions run on three arm drivers that host admittance control, the spiral search and safety interlocks. The coordinator, motion server and arm drivers are Kaushik's; the skills are partly his.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A3A39D"/></marker>
+    <style>
+      .box{fill:#20201F;stroke:#5E5E59;stroke-width:2}
+      .mine{fill:#4A1F14;stroke:#FF5A36;stroke-width:2.5}
+      .part{fill:#26150F;stroke:#FF5A36;stroke-width:2.5;stroke-dasharray:8 5}
+      .h{font-size:23px;font-weight:700;fill:#F1F1EE}
+      .s{font-size:16.5px;fill:#CFCFCA}
+      .ln{stroke:#A3A39D;stroke-width:2;fill:none;marker-end:url(#a)}
+      .lab{font-size:15px;fill:#BEBEB8;font-weight:600}
+      .tier{font-size:13px;fill:#A3A39D;font-weight:700;letter-spacing:.12em}
+    </style>
+  </defs>
+  <rect width="900" height="700" fill="#0E0E0E"/>
+
+  <!-- Row 1: team -->
+  <text class="tier" x="30" y="24">DECIDE WHAT TO REMOVE (TEAM)</text>
+  <rect class="box" x="30" y="36" width="380" height="100" rx="8"/>
+  <text class="h" x="50" y="70">Perception</text>
+  <text class="s" x="50" y="96">top, side and wrist cameras</text>
+  <text class="s" x="50" y="119">DINOv3 detection, per-part beliefs</text>
+
+  <rect class="box" x="490" y="36" width="380" height="100" rx="8"/>
+  <text class="h" x="510" y="70">Task planner</text>
+  <text class="s" x="510" y="96">scene graph of the server</text>
+  <text class="s" x="510" y="119">NSGA-III order, CP-SAT timing</text>
+  <path class="ln" d="M410,86 H486"/>
+
+  <!-- Row 2: coordinator -->
+  <text class="tier" x="30" y="190">DISPATCH</text>
+  <rect class="mine" x="260" y="200" width="380" height="104" rx="8"/>
+  <text class="h" x="280" y="234">Task coordinator</text>
+  <text class="s" x="280" y="260">targets to 1, 2 or 3 arms at once</text>
+  <text class="s" x="280" y="283">role swaps, deadlock recovery</text>
+  <path class="ln" d="M600,136 L560,196"/>
+  <text class="lab" x="600" y="176">targets</text>
+  <path class="ln" d="M500,200 L540,140"/>
+  <text class="lab" x="400" y="176">done / blocked</text>
+
+  <!-- Row 3: skills, motion server, conveyor -->
+  <text class="tier" x="30" y="364">EXECUTE</text>
+  <rect class="part" x="30" y="374" width="270" height="118" rx="8"/>
+  <text class="h" x="50" y="408">Skills</text>
+  <text class="s" x="50" y="434">PSU extraction, tool and</text>
+  <text class="s" x="50" y="456">bit changes, screw removal</text>
+  <text class="s" x="50" y="478">RAM, CPU, fans (team)</text>
+
+  <rect class="mine" x="330" y="374" width="300" height="118" rx="8"/>
+  <text class="h" x="350" y="408">cuRobo motion server</text>
+  <text class="s" x="350" y="434">3 arms as one 18-DoF system</text>
+  <text class="s" x="350" y="456">failure classification</text>
+  <text class="s" x="350" y="478">jerk-limited re-timing</text>
+
+  <rect class="box" x="660" y="374" width="210" height="118" rx="8"/>
+  <text class="h" x="680" y="408">Conveyor</text>
+  <text class="s" x="680" y="434">belt, tool changer,</text>
+  <text class="s" x="680" y="456">bit stand</text>
+
+  <path class="ln" d="M330,304 L200,370"/>
+  <path class="ln" d="M450,304 V370"/>
+  <path class="ln" d="M570,304 L720,370"/>
+  <path class="ln" d="M300,433 H326"/>
+  <text class="lab" x="458" y="345">coupled plans</text>
+
+  <!-- Row 4: drivers -->
+  <text class="tier" x="30" y="558">CONTROL</text>
+  <rect class="mine" x="30" y="568" width="840" height="104" rx="8"/>
+  <text class="h" x="50" y="602">Arm drivers: C++, ros2_control, 100 Hz</text>
+  <text class="s" x="50" y="628">position-based admittance control, compliant spiral search, safety interlocks</text>
+  <text class="s" x="50" y="651">three Fairino FR16 arms with wrist force/torque sensors</text>
+  <path class="ln" d="M480,492 V564"/>
+  <text class="lab" x="490" y="534">joint trajectories</text>
+  <path class="ln" d="M165,492 V564"/>
+  <text class="lab" x="175" y="534">compliant moves</text>
+
+  <!-- Legend -->
+  <rect class="mine" x="660" y="200" width="22" height="16" rx="3"/>
+  <text class="s" x="692" y="214">built by me</text>
+  <rect class="part" x="660" y="230" width="22" height="16" rx="3"/>
+  <text class="s" x="692" y="244">partly mine</text>
+  <rect class="box" x="660" y="260" width="22" height="16" rx="3"/>
+  <text class="s" x="692" y="274">team</text>
+</svg>

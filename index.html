@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kaushik Chavali | Robotics</title>
-<meta name="claude:search" content="A robotics portfolio site with project pages on multi-arm manipulation, motion planning, legged-robot state estimation and 3D vision. Visitors browse projects with looping videos, diagrams and results. Plain grey-and-amber engineering style, like a personal portfolio or online CV.">
+<meta name="claude:search" content="A robotics portfolio site with project pages on multi-arm manipulation, motion planning, legged-robot state estimation and 3D vision. Visitors browse projects with looping videos, diagrams and results. Full-width robot footage on black, with a line of clickable steps under the main video and a light/dark switch; like a personal portfolio or online CV.">
 <meta name="description" content="Kaushik Chavali: robotics portfolio. Manipulation, motion planning and state estimation on real hardware.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kaushik Chavali | Robotics">
@@ -14,102 +14,56 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="index.html">Kaushik Chavali</a>
-    <nav class="site-nav" aria-label="Main"><a href="index.html#projects" aria-current="page">Projects</a><a href="resume.html">Resume</a><a href="about.html">About</a></nav>
+    <span></span>
+    <nav class="site-nav" aria-label="Main"><a href="#top" aria-current="page">Projects</a><a href="resume.html">Resume</a><a href="about.html">About</a><button type="button" class="theme" id="theme" aria-label="Switch to light mode" title="Switch to light mode"><svg class="sun" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M4.9 19.1l2.2-2.2M16.9 7.1l2.2-2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z" fill="currentColor"/></svg></button></nav>
   </div>
 </header>
 <main id="main">
 
+<section class="reel home" id="projects" aria-label="Three arms taking a server apart">
+  <div class="id">
+    <div class="who"><img src="assets/media/portrait-head.jpg" alt="Kaushik Chavali" width="112" height="128"><h1>Kaushik Chavali</h1></div>
+    <p>I work on robots that have to deal with the physical world: force-based manipulation and uncertainty-aware estimation, running on real hardware.</p>
+    <p class="st">MS in Robotics, Carnegie Mellon, May 2027. Looking for full-time robotics roles from summer 2027.</p>
+    <nav aria-label="Contact"><a href="assets/Kaushik_Chavali_Resume.pdf">Resume (PDF)</a><a href="mailto:kaushikvkchavali@gmail.com">Email</a><a href="https://www.linkedin.com/in/kaushik-chavali-a66885233">LinkedIn</a></nav>
+  </div>
+  <div class="stage"><video data-autoplay src="assets/media/server-hero.mp4#t=7.267" poster="assets/media/server-hero.jpg" muted loop playsinline preload="none" aria-label="Three robot arms taking a server apart, step by step" width="1740" height="704"></video></div>
+  <div class="run"><p class="now"><b>Fans</b>Two gripper arms pull the fans.<span>4× speed</span></p><div class="steps" role="group" aria-label="Jump to a step"><button type="button" data-t="0" data-name="Cover" data-what="The suction arm lifts the lid and the belt moves the server out from under it." data-speed="4×"><i></i><span>Cover</span></button><button type="button" data-t="7.267" data-name="Fans" data-what="Two gripper arms pull the fans." data-speed="4×"><i></i><span>Fans</span></button><button type="button" data-t="13.634" data-name="RAM" data-what="Two arms work on the memory sticks at once." data-speed="4×"><i></i><span>RAM</span></button><button type="button" data-t="24.401" data-name="Screws" data-what="The tool arm loosens the heatsink screws." data-speed="4×"><i></i><span>Screws</span></button><button type="button" data-t="33.401" data-name="Heatsinks" data-what="Two arms lift both heatsinks together." data-speed="2×"><i></i><span>Heatsinks</span></button><button type="button" data-t="37.501" data-name="CPU" data-what="One arm unlatches the processor and takes it out." data-speed="4×"><i></i><span>CPU</span></button><button type="button" data-t="46.001" data-name="Power supplies" data-what="One arm presses the latch and pulls each supply out." data-speed="4×"><i></i><span>Power supplies</span></button></div></div>
+  <a class="cue" id="cue" href="#server"><span>More projects</span><svg viewBox="0 0 36 34" width="36" height="34" aria-hidden="true"><path d="M5 3l13 8 13-8"/><path d="M5 13l13 8 13-8"/><path d="M5 23l13 8 13-8"/></svg></a>
+</section>
+<div class="wrap after" id="server">
+  <h2><a href="projects/server-disassembly.html">Three arms take a server apart in under 10 minutes</a></h2>
+  <div><p>I lead a team of 8 on this Apple-sponsored project. I built the motion planning for the three arms, the compliant control, the task coordination, and the screw and power-supply removal.</p>
+  <p class="when">Jul 2026 – present</p><p class="go"><a href="projects/server-disassembly.html">More about this project</a></p></div>
+</div>
 <div class="wrap">
-  <section class="hero hero-photo">
-    <img class="hero-portrait" src="assets/media/portrait-head.jpg" alt="Kaushik Chavali" width="160" height="160">
-    <h1>Kaushik Chavali</h1>
-    <p class="lede">I work on robots that have to deal with the physical world: force-based manipulation, uncertainty-aware estimation of the robot's environment from noisy sensor data, and getting it all to run on real hardware, from a three-arm server-disassembly cell to an autonomous underwater vehicle.</p>
-    <p class="status">MS in Robotics at Carnegie Mellon, graduating May 2027. Looking for full-time robotics roles from summer 2027.</p>
-    <p class="links"><a href="assets/Kaushik_Chavali_Resume.pdf">Resume (PDF)</a><a href="mailto:kaushikvkchavali@gmail.com">Email</a><a href="https://www.linkedin.com/in/kaushik-chavali-a66885233">LinkedIn</a></p>
-  </section>
-
-  <section id="projects" aria-labelledby="projects-title">
-    <h2 id="projects-title">Projects</h2>
-    <div class="featured">
-      <figure class="media "><div class="frame"><video data-autoplay src="assets/media/three-arm-highlights.mp4" poster="assets/media/three-arm-highlights.jpg" muted loop playsinline preload="none" aria-label="Highlights of a full three-arm disassembly run"></video></div></figure>
-      <div>
-        <h2><a href="projects/server-disassembly.html">Three-arm robotic server disassembly</a></h2>
-        <p>An Apple-sponsored cell where three arms share one workspace to take rack servers apart. A full teardown of a test server takes under 10 minutes on hardware. I lead the team of 8 and built the multi-arm motion planning, compliant control, screw removal, power-supply extraction and task coordination.</p>
-        <p class="when">Jul 2026 – present</p>
-        <p><a href="projects/server-disassembly.html">Project page</a></p>
-      </div>
-    </div>
-    <ul class="project-list">
-<li><div class="project-row">
-  <a href="projects/staircase.html" tabindex="-1" aria-hidden="true"><figure class="media thumb "><div class="frame"><video data-autoplay src="assets/media/staircase-sim-estimate.mp4" poster="assets/media/staircase-sim-estimate.jpg" muted loop playsinline preload="none" aria-label="Spot in Isaac Sim beside the live per-step staircase estimate"></video></div></figure></a>
-  <div>
-    <h3><a href="projects/staircase.html">Probabilistic staircase estimation for legged robots</a></h3>
-    <p>Turning noisy LiDAR data on a Spot into a compact, uncertainty-aware model of each stair step, so the estimate follows curved and uneven staircases, plus detecting holes and clutter on the treads.</p>
-    <p class="when">Oct 2025 – May 2026</p>
+  <section class="pair big flip" id="staircase"><figure><video data-autoplay src="assets/media/staircase-sim-estimate.mp4" poster="assets/media/staircase-sim-estimate.jpg" muted loop playsinline preload="none" aria-label="Spot climbing a curved staircase in Isaac Sim, beside the live estimate with stairs coloured by group" width="868" height="480"></video></figure>
+    <div><h2><a href="projects/staircase.html">Staircase estimation for legged robots</a></h2>
+    <p>An extended Kalman filter estimates each step separately. A <strong>Dirichlet-process Gaussian mixture</strong> then groups steps of similar shape as the robot climbs, so the number of groups doesn't have to be set beforehand. The colours in the video are the groups.</p>
+    <p>The per-step filter ran on a real Boston Dynamics Spot, and the clustering on data collected with one.</p><p class="when">Oct 2025 – May 2026</p></div></section>
+  <section class="pair big" id="plancast"><figure><video data-autoplay src="assets/media/plancast-cross2.mp4" poster="assets/media/plancast-cross2.jpg" muted loop playsinline preload="none" aria-label="PlanCast, the same network shown no motion, VAMP and cuRobo MPC on one problem" width="1928" height="1088"></video></figure>
+    <div><h2><a href="projects/plancast.html">PlanCast: motion planning around moving obstacles</a></h2>
+    <p>A flow-matching planner that also predicts how the obstacles will move. In simulation it succeeds 89% of the time against fast crossing obstacles, compared with 56% for VAMP. CoRL 2026 workshop paper.</p><p class="when">Aug 2026 – Nov 2026</p></div></section>
+  <div class="pair two">
+    <section id="splatcompletion"><figure class="contain"><img src="assets/media/splat-thumb.jpg" alt="Partial input, completion and ground truth for a mug and a bowl" loading="lazy" width="900" height="600"></figure><h3><a href="projects/splatcompletion.html">SplatCompletion: completing partly hidden objects</a></h3>
+    <p>A transformer that completes partly visible objects as 3D Gaussian splats, which gives a robot more places to grasp. Course project, team of four.</p><p class="when">Aug 2026 – Nov 2026</p></section>
+    <section id="xray"><figure class="contain blk"><video data-autoplay src="assets/media/xray-drop-registration.mp4" poster="assets/media/xray-drop-registration.jpg" muted loop playsinline preload="none" aria-label="Registered inner part in a synthetic drop test" width="600" height="600"></video></figure><h3><a href="projects/xray.html">Tracking parts inside a device with X-ray</a></h3>
+    <p>Deformable 2D/3D registration from a single X-ray view, to measure how parts move in a drop test. The images here are synthetic.</p><p class="when">May 2026 – Jul 2026</p></section>
   </div>
-</div></li>
-<li><div class="project-row">
-  <a href="projects/plancast.html" tabindex="-1" aria-hidden="true"><figure class="media thumb "><div class="frame"><video data-autoplay src="assets/media/plancast-cross2.mp4" poster="assets/media/plancast-cross2.jpg" muted loop playsinline preload="none" aria-label="PlanCast, the same network shown no motion, VAMP and cuRobo MPC on one problem"></video></div></figure></a>
-  <div>
-    <h3><a href="projects/plancast.html">PlanCast: a motion planner that predicts where obstacles will be</a></h3>
-    <p>A flow-matching motion planner for robot arms with a small learned world model that forecasts how the scene will move: 89% success against fast crossing obstacles in simulation, where VAMP replanning reaches 56% and the same network shown no motion 60%. Workshop paper at CoRL 2026.</p>
-    <p class="when">Aug 2026 – Nov 2026</p>
+  <div class="pair two">
+    <section id="auv"><figure><img src="assets/media/auv-vehicle.jpg" alt="The team's autonomous underwater vehicle on the pool deck" loading="lazy" width="1600" height="1138"></figure><h3><a href="projects/auv.html">AUV-IITB: underwater vehicles for RoboSub</a></h3>
+    <p>I was on the IIT Bombay team for three and a half years, the last one as team lead of 50 students. We placed 4th at RoboSub 2024 and 6th of 55+ teams in 2025.</p><p class="when">Feb 2022 – Aug 2025</p></section>
+    <section id="hummingbird"><figure><video data-autoplay src="assets/media/hummingbird-demo.mp4" poster="assets/media/hummingbird-demo.jpg" muted loop playsinline preload="none" aria-label="Flapping-wing robot on its test stand" width="1280" height="720"></video></figure><h3><a href="projects/hummingbird.html">Hummingbird-inspired flapping-wing robot</a></h3>
+    <p>My undergraduate thesis. A six-bar linkage moves the wings in a figure-8 path, with closed-loop control of the motors.</p><p class="when">Aug 2024 – May 2025</p></section>
   </div>
-</div></li>
-<li><div class="project-row">
-  <a href="projects/splatcompletion.html" tabindex="-1" aria-hidden="true"><figure class="media thumb "><div class="frame"><img src="assets/media/splat-thumb.jpg" alt="Partial input, completion and ground truth for a mug and a bowl" loading="lazy"></div></figure></a>
-  <div>
-    <h3><a href="projects/splatcompletion.html">SplatCompletion: completing occluded objects in Gaussian-splat space</a></h3>
-    <p>A transformer encoder–decoder that completes partially seen objects directly as 3D Gaussian splats, tested on whether completion gives better grasp proposals. Course project, team of four.</p>
-    <p class="when">Aug 2026 – Nov 2026</p>
-  </div>
-</div></li>
-<li><div class="project-row">
-  <a href="projects/xray.html" tabindex="-1" aria-hidden="true"><figure class="media thumb "><div class="frame"><video data-autoplay src="assets/media/xray-drop-registration.mp4" poster="assets/media/xray-drop-registration.jpg" muted loop playsinline preload="none" aria-label="Registered inner part in a synthetic drop test"></video></div></figure></a>
-  <div>
-    <h3><a href="projects/xray.html">Single-view X-ray registration of internal device motion</a></h3>
-    <p>Recovering how the parts inside a device move during a drop test from a single X-ray view, by deformable 2D/3D registration of a CT model through a differentiable X-ray renderer.</p>
-    <p class="when">May 2026 – Jul 2026</p>
-  </div>
-</div></li>
-<li><div class="project-row">
-  <a href="projects/auv.html" tabindex="-1" aria-hidden="true"><figure class="media thumb "><div class="frame"><img src="assets/media/auv-vehicle.jpg" alt="The vehicle on the pool deck" loading="lazy"></div></figure></a>
-  <div>
-    <h3><a href="projects/auv.html">AUV-IITB: autonomous underwater vehicles for RoboSub</a></h3>
-    <p>Four years building autonomous underwater vehicles, ending as team lead and mechatronics head of a 50-member team. 4th at RoboSub 2024 and 6th of 55+ teams at RoboSub 2025.</p>
-    <p class="when">Feb 2022 – Aug 2025</p>
-  </div>
-</div></li>
-<li><div class="project-row">
-  <a href="projects/hummingbird.html" tabindex="-1" aria-hidden="true"><figure class="media thumb "><div class="frame"><video data-autoplay src="assets/media/hummingbird-demo.mp4" poster="assets/media/hummingbird-demo.jpg" muted loop playsinline preload="none" aria-label="Flapping-wing robot on its test stand"></video></div></figure></a>
-  <div>
-    <h3><a href="projects/hummingbird.html">Bio-inspired flapping-wing robot</a></h3>
-    <p>A hummingbird-inspired robot whose wings trace a figure-8 path, built from a six-bar linkage with closed-loop motor control.</p>
-    <p class="when">Aug 2024 – May 2025</p>
-  </div>
-</div></li></ul>
-  </section>
-
-  <section aria-labelledby="past-title">
-    <h2 id="past-title">Other projects</h2>
-    <ul class="past-list">
-<li><a class="past-card" href="projects/slam.html">
-  <figure class="media thumb "><div class="frame"><img src="assets/media/slam-corridor.jpg" alt="Corridor Gaussian-splat map with the camera path" loading="lazy"></div></figure>
-  <span class="past-text"><strong>Hybrid visual SLAM: ORB-SLAM3 with Gaussian-splat mapping</strong><span>ORB-SLAM3 tracking with SplaTAM Gaussian-splat mapping on a self-collected corridor sequence, where splat-based tracking alone fails: trajectory error from 307 cm to 32 cm.</span><span class="when">Jan 2026 – May 2026</span></span>
-</a></li>
-<li><a class="past-card" href="projects/ur5-rl.html">
-  <figure class="media thumb contain"><div class="frame"><video data-autoplay src="assets/media/ur5-sac.mp4" poster="assets/media/ur5-sac.jpg" muted loop playsinline preload="none" aria-label="UR5 picking a cube in PyBullet"></video></div></figure>
-  <span class="past-text"><strong>UR5 pick-and-place with reinforcement learning</strong><span>A simulated UR5 learning to pick objects with SAC, PPO and model-based RL, and which action space makes learning work (team project).</span><span class="when">Jan 2026 – May 2026</span></span>
-</a></li></ul>
-    <ul class="earlier"><li><strong>Adaptive controller for aircraft landing</strong>. A model reference adaptive controller with Lyapunov-based adaptive laws. <span class="when">IIT Bombay, 2025</span></li><li><strong>Transient heat transfer in fire-wall interactions</strong>. A view-factor formulation that raised boundary-condition accuracy to 95%. <span class="when">University of Waterloo, 2024</span></li></ul>
-  </section>
+  <section class="more" id="other" aria-labelledby="more-t"><h2 id="more-t">Other projects</h2><ul><li><a class="t" href="projects/slam.html"><img src="assets/media/slam-corridor.jpg" alt="Corridor Gaussian-splat map with the camera path" loading="lazy" width="1193" height="670"><span><b>ORB-SLAM3 with Gaussian-splat mapping</b>ORB-SLAM3 tracking with SplaTAM Gaussian-splat mapping on a self-collected corridor sequence, where splat-based tracking alone fails: trajectory error from 307 cm to 32 cm. <span class="when">Jan 2026 – May 2026</span></span></a></li><li><a class="t" href="projects/ur5-rl.html"><img src="assets/media/ur5-sac.jpg" alt="UR5 picking a cube in PyBullet" loading="lazy" width="398" height="596"><span><b>UR5 pick-and-place with reinforcement learning</b>A simulated UR5 learning to pick objects with SAC, PPO and model-based RL, and which action space makes learning work (team project). <span class="when">Jan 2026 – May 2026</span></span></a></li><li><b>Adaptive controller for aircraft landing</b>A model reference adaptive controller with Lyapunov-based adaptive laws. <span class="when">IIT Bombay, 2025</span></li><li><b>Transient heat transfer in fire-wall interactions</b>A view-factor formulation that raised boundary-condition accuracy to 95%. <span class="when">University of Waterloo, 2024</span></li></ul></section>
 </div>
 </main>
 <footer class="site-foot">
