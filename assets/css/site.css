@@ -44,7 +44,7 @@ strong,b{font-weight:600}
 .steps button[aria-current=true]{color:var(--ink);font-weight:600}
 .steps button:focus-visible{outline:3px solid var(--joint);outline-offset:2px}
 .id{color:var(--ink);padding:14px var(--gut) 24px}
-.id .who img{width:108px;height:120px;object-fit:cover;object-position:50% 12%;margin-bottom:16px}
+.id .who img{width:126px;height:140px;object-fit:cover;object-position:50% 12%;margin-bottom:16px}
 .id p{margin:.8rem 0 0;font-size:1.2rem;line-height:1.38}.id .st{color:var(--soft);font-size:1.0625rem}
 .id nav{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;margin-top:.8rem;font-weight:600}.id nav a{padding:.3rem 0}
 .home .site-head{background:var(--bg);color:var(--ink)}
@@ -54,12 +54,12 @@ strong,b{font-weight:600}
  .reel.home .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(var(--fade),var(--f1)) 0,rgba(var(--fade),var(--f2)) 17%,rgba(var(--fade),var(--f3)) 25%,rgba(var(--fade),var(--f4)) 32%,rgba(var(--fade),0) 39%),linear-gradient(rgba(var(--fade),.74),rgba(var(--fade),0) 20%),linear-gradient(0deg,var(--bg),rgba(var(--fade),.35) 9%,rgba(var(--fade),0) 22%)}
  .id{position:absolute;z-index:3;left:0;top:0;height:clamp(440px,min(41vw,100vh - 194px),900px);width:27.5vw;padding:0 1.6vw 0 var(--side);display:flex;flex-direction:column;justify-content:center}
  /* sizes follow the window height too, so the intro always keeps a margin above the photo */
- .id .who img{height:clamp(64px,calc(22vh - 62px),120px);width:auto;aspect-ratio:9/10;margin-bottom:clamp(8px,2vh,16px)}
+ .id .who img{height:clamp(72px,calc(36vh - 148px),156px);width:auto;aspect-ratio:9/10;margin-bottom:clamp(8px,2vh,16px)}
  .id h1{font-size:clamp(2.7rem,min(4.9vw,8.9vh),5.6rem);line-height:.98}
  .id p{text-wrap:pretty;font-size:clamp(1rem,min(1.3vw,2.55vh),1.45rem);margin-top:clamp(6px,1.5vh,13px)}
  .id .st{font-size:clamp(.95rem,min(1.12vw,2.3vh),1.12rem)}.id nav{margin-top:clamp(4px,1.3vh,13px)}
 }
-@media (max-width:720px){.steps{display:flex;overflow-x:auto;gap:6px}.steps button{flex:0 0 112px}.now span{white-space:normal}.site-nav{gap:1.1rem}.id .who{display:flex;gap:18px;align-items:center}.id .who img{width:84px;height:94px;margin:0}}
+@media (max-width:720px){.steps{display:flex;overflow-x:auto;gap:6px}.steps button{flex:0 0 112px}.now span{white-space:normal}.site-nav{gap:1.1rem}.id .who{display:flex;gap:18px;align-items:center}.id .who img{width:99px;height:110px;margin:0}}
 
 /* Home */
 .after{display:grid;gap:1rem 4rem;padding-top:2.6rem;padding-bottom:3.4rem;align-items:start}
@@ -126,7 +126,8 @@ strong,b{font-weight:600}
 .project-head.plain{display:block}
 .resume-frame{width:100%;height:80vh;min-height:600px;border:0;background:var(--panel)}
 .about-grid{display:grid;gap:2.5rem 4rem}@media (min-width:900px){.about-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
-.prose{max-width:70ch}.prose h2{font-size:1.75rem;margin:2.4rem 0 .9rem}.portrait img{width:100%;max-width:420px}
+.prose{max-width:70ch}.prose h2{font-size:1.75rem;margin:2.4rem 0 .9rem}.portrait img{width:100%;max-width:440px}
+@media (max-width:899px){.portrait{order:-1}.portrait img{max-width:min(100%,340px)}}
 .cv-item{margin:0 0 1.2rem}.cv-item p{margin:0}.cv-head{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}.cv-head .when{white-space:nowrap}.cv-sub{color:var(--soft);font-size:1.0625rem}
 .cv-item.has-logo{display:grid;grid-template-columns:48px minmax(0,1fr);gap:.9rem}.cv-logo{width:48px;height:48px;object-fit:contain;margin-top:.15rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
