@@ -7,7 +7,7 @@
 :root{color-scheme:light;--bg:#fff;--ink:#111;--soft:#555;--line:#111;--hair:#d0d0cc;--panel:#f3f3f1;--joint:#F0431E;--belt:#0e0e0e;--old:#c4c4bf;--gut:clamp(18px,3.4vw,48px);--side:max(var(--gut),min(8vw,calc((100vw - 1640px)/2)))}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0e0e0e;--ink:#f1f1ee;--soft:#b3b3ad;--line:#77776f;--hair:#363634;--panel:#1d1d1d;--joint:#FF5A36;--belt:#0e0e0e;--old:#6a6a66}
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:2rem}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:4rem}
 @media (prefers-reduced-motion:no-preference){html.ready{scroll-behavior:smooth}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.5 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 img,video{max-width:100%;display:block}
@@ -150,3 +150,14 @@ strong,b{font-weight:600}
 .id .st{color:var(--ink);font-weight:500}.id .st span{display:block}
 /* Medium windows: photo beside the name, intro above the video */
 @media (min-width:721px) and (max-width:1239px){.id .who{display:flex;gap:24px;align-items:center}.id .who img{margin:0}.id p{max-width:62ch}}
+
+/* The menu stays at the top. It shrinks to a very thin bar once you scroll; on phones it slides away on the way down. */
+.site-head{min-height:68px}
+.site-head .wrap{position:fixed;z-index:20;top:0;left:0;right:0;flex-wrap:nowrap;align-items:center;border-bottom:1px solid transparent;background:var(--bg);transition:padding .2s,transform .25s}
+.stuck .site-head .wrap{padding-top:3px;padding-bottom:3px;border-color:var(--hair)}
+.stuck .site-nav,.stuck .brand{font-size:1rem}.stuck .site-nav a{padding:.2rem 0}
+.home .brand{visibility:hidden}.home.stuck .brand{visibility:visible}
+.skip:focus{z-index:30}
+@media (min-width:1240px){.home .site-head{min-height:0}.home:not(.stuck) .site-head .wrap{background:none}}
+@media (max-width:720px){.stuck .site-nav a{padding:.5rem 0}.away .site-head .wrap:not(:focus-within){transform:translateY(-105%)}}
+@media (max-width:420px){.site-head .wrap{gap:.6rem}.site-nav{gap:.85rem}.brand{font-size:1.05rem;white-space:nowrap}}

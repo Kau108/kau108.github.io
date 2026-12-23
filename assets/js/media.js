@@ -80,3 +80,16 @@ window.addEventListener("load", function () { setTimeout(function () { document.
     e.preventDefault(); document.getElementById("server").scrollIntoView();
   });
 })();
+
+// The menu bar: thin once the page is scrolled; on phones hidden while scrolling down, back when scrolling up.
+(function () {
+  var b = document.body, last = window.scrollY;
+  function set() {
+    var y = window.scrollY;
+    b.classList.toggle("stuck", y > 40);
+    if (y < 120) b.classList.remove("away");
+    else if (Math.abs(y - last) > 6) b.classList.toggle("away", y > last);
+    last = y;
+  }
+  window.addEventListener("scroll", set, { passive: true }); set();
+})();
